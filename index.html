@@ -58,6 +58,7 @@ header.top p{margin:4px 0 0;color:var(--muted)}
 button,input,select{font:inherit;color:inherit}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
+a.btn{text-decoration:none;color:var(--ink);display:inline-block}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -139,6 +140,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
     </div>
     <div class="actions">
       <span class="status" id="status" data-s="load">Carregando…</span>
+      <a class="btn" href="compras.html">Lista de compras</a>
       <button class="btn" id="btnChave" type="button" hidden>Chave de acesso</button>
       <button class="btn" id="btnEdit" aria-pressed="false" type="button" hidden>Editar valores</button>
       <button class="btn primary" id="btnSave" type="button" hidden disabled>Salvar alterações</button>
