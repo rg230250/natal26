@@ -266,6 +266,7 @@ function normalize(d){
 }
 
 /* ---------- contas ---------- */
+function pessoasLista(){var o=[];S.grupos.forEach(function(g){String(g.nome).split(/\s*\/\s*|\s+e\s+/).forEach(function(n){n=n.trim();if(n&&o.indexOf(n)<0)o.push(n);});});return o;}
 function calc(){
   var c={porGrupo:{},mesPago:[],mesPend:[],pago:0,prev:0,pendN:0,pessoas:0};
   for(var m=0;m<12;m++){c.mesPago[m]=0;c.mesPend[m]=0;}
@@ -451,7 +452,7 @@ function renderCaixa(c){
 }
 function renderMercado(c){
   $("mercSub").textContent="Total "+brl.format(c.mercado);
-  var sel=$("mQuem"), cur=sel.value; sel.replaceChildren.apply(sel,S.grupos.map(function(g){return h("option",{value:g.nome,text:g.nome});})); if(cur) sel.value=cur;
+  var sel=$("mQuem"), cur=sel.value; sel.replaceChildren.apply(sel,pessoasLista().map(function(n){return h("option",{value:n,text:n});})); if(cur) sel.value=cur;
   var t=$("mercado");
   if(!S.mercado.length){t.replaceChildren(h("tbody",null,h("tr",{style:"border:0"},h("td",{"class":"muted",text:"Nenhum gasto lançado ainda."}))));}
   else {
