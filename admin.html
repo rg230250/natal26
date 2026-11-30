@@ -95,7 +95,7 @@ tbody tr{border-top:1px solid var(--line)}
 tfoot tr{border-top:1px solid var(--line)}
 tfoot tr:first-child{border-top:2px solid var(--ink)}
 tfoot td{font-weight:600}
-#grade th.g{white-space:normal;min-width:80px;max-width:112px;color:var(--ink);font-size:13px}
+#grade th.g{white-space:normal;overflow-wrap:anywhere;line-height:1.25;min-width:80px;max-width:112px;color:var(--ink);font-size:13px}
 #grade th.g small{display:block;color:var(--muted);font-weight:500}
 #casa th,#casa td{padding:6px 5px}
 #grade td:first-child,#grade th:first-child{position:sticky;left:0;background:var(--surface)}
@@ -266,7 +266,7 @@ function normalize(d){
 }
 
 /* ---------- contas ---------- */
-function pessoasLista(){var o=[];S.grupos.forEach(function(g){String(g.nome).split(/\s*\/\s*|\s+e\s+/).forEach(function(n){n=n.trim();if(n&&o.indexOf(n)<0)o.push(n);});});return o;}
+function pessoasLista(){var o=[];S.grupos.forEach(function(g){String(g.nome).split(/\s*\/\s*|\s+e\s+/).forEach(function(n){n=n.trim();if(n&&o.indexOf(n)<0)o.push(n);});});return o.sort(function(a,b){return a.localeCompare(b,"pt-BR");});}
 function calc(){
   var c={porGrupo:{},mesPago:[],mesPend:[],pago:0,prev:0,pendN:0,pessoas:0};
   for(var m=0;m<12;m++){c.mesPago[m]=0;c.mesPend[m]=0;}
@@ -382,7 +382,7 @@ function renderGrupos(c){
 }
 function renderGrade(){
   var t=$("grade"), thead=h("thead"), tr=h("tr",null,h("th",{text:"Mês"}));
-  S.grupos.forEach(function(g){tr.appendChild(h("th",{"class":"g"},g.nome,h("small",{text:g.pessoas+(num(g.pessoas)===1?" pessoa":" pessoas")})));});
+  S.grupos.forEach(function(g){tr.appendChild(h("th",{"class":"g"},String(g.nome).replace(/\//g,"/​"),h("small",{text:g.pessoas+(num(g.pessoas)===1?" pessoa":" pessoas")})));});
   tr.appendChild(h("th",{text:"Total do mês"})); thead.appendChild(tr);
   var tb=h("tbody");
   MESES.forEach(function(nome,m){
